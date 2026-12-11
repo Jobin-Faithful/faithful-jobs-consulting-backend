@@ -1,5 +1,5 @@
 
-const Employer = require("../../models/EmployeeProfile");
+const Employer = require("../../models/EmployerProfile");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 

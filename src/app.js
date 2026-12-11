@@ -4,6 +4,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const compression = require("compression");
 const cookieParser = require("cookie-parser");
+const path = require("path");
 const pinoHttp = require("pino-http");
 
 const env = require("./config/env");
@@ -15,8 +16,16 @@ const errorHandler = require("./middlewares/error.middleware");
 
 const employerRoutes = require("./modules/employer/employer.routes");
 const employeeRoutes = require("./modules/employee/employee.routes");
+const resumeRoutes = require("./modules/resume/resume.routes");
 
 const app = express();
+
+// Serve locally stored resume files at the URL saved in employee.resume.
+app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads"), {
+  dotfiles: "deny",
+  index: false,
+  maxAge: "1h"
+}));
 
 // Security headers
 app.use(helmet());
@@ -55,6 +64,7 @@ app.use(cookieParser());
 app.use(`${env.API_PREFIX}/health`, healthRoutes);
 app.use("/api/employer", employerRoutes);
 app.use("/api/employee", employeeRoutes);
+app.use("/api/resume", resumeRoutes);
 
 // 404 handler - must be last
 app.use(notFoundHandler);

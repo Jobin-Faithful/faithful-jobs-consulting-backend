@@ -38,8 +38,8 @@ const employeeSchema = new mongoose.Schema(
     }],
 
     experience: {
-      type: Number,
-      default: 0,
+      type: String,
+      default: "0",
     },
 
     resume: {

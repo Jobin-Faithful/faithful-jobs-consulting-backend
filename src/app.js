@@ -21,7 +21,7 @@ const resumeRoutes = require("./modules/resume/resume.routes");
 const app = express();
 
 // Serve locally stored resume files at the URL saved in employee.resume.
-app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads"), {
+app.use("/uploads", express.static(path.resolve(__dirname, "../uploads"), {
   dotfiles: "deny",
   index: false,
   maxAge: "1h"

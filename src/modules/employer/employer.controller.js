@@ -103,7 +103,7 @@ exports.login = async (req, res) => {
         tokenVersion: employer.tokenVersion,
       },
       process.env.JWT_ACCESS_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
+      { expiresIn: "7d" }
     );
 
     return res.status(200).json({

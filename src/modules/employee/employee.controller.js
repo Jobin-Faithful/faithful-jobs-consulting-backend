@@ -13,7 +13,8 @@ exports.register = async (req, res) => {
       phone,
       skills,
       experience,
-      resume,additionalInfo
+      resume,
+      additionalInfo,
     } = req.body;
 
     const existingEmployee = await Employee.findOne({
@@ -98,7 +99,7 @@ exports.login = async (req, res) => {
         tokenVersion: employee.tokenVersion,
       },
       process.env.JWT_ACCESS_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES_IN || "7d" }
+      { expiresIn: "7d" }
     );
 
     return res.status(200).json({
